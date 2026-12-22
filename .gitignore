@@ -1,27 +1,17 @@
-
-# Fichiers temporaires Python
-__pycache__/
-*.pyc
-*.pyo
-
-# Environnements virtuels
-venv/
+# Environnement virtuel Python
 .venv/
+venv/
 env/
 
-# Visual Studio Code
+# Caches Python
+__pycache__/
+*.py[cod]
+
+# Editeurs / systeme
 .vscode/
-
-# PyCharm
 .idea/
-
-# Jupyter Notebook
-.ipynb_checkpoints/
-
-# Fichiers système
 .DS_Store
 Thumbs.db
 
-# Fichiers temporaires
-*.log
-*.tmp
+# Fichiers d'environnement
+.env
