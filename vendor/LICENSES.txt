@@ -1,0 +1,7 @@
+Composants tiers embarques (fonctionnement hors ligne) :
+
+- Plotly.js 2.35.2         - licence MIT          - https://github.com/plotly/plotly.js
+- KaTeX 0.16.11            - licence MIT          - https://github.com/KaTeX/KaTeX
+- Inter                    - SIL Open Font License 1.1 - https://github.com/rsms/inter
+- Space Grotesk            - SIL Open Font License 1.1 - https://github.com/floriankarsten/space-grotesk
+- JetBrains Mono           - SIL Open Font License 1.1 - https://github.com/JetBrains/JetBrainsMono
