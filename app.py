@@ -581,6 +581,16 @@ def validation(kind, d1, d2, f):
 app = Flask(__name__, static_folder=None)
 
 
+API_CALLS = {"n": 0}        # nombre d'appels /api/* servis (lu par /health : sert aux tests automatiques)
+
+
+@app.after_request
+def count_api_calls(resp):
+    if request.path.startswith("/api/") and request.method == "POST":
+        API_CALLS["n"] += 1
+    return resp
+
+
 @app.after_request
 def add_cors(resp):
     """Autorise la page a appeler l'API meme si elle est ouverte depuis un autre
@@ -620,7 +630,7 @@ def vendor(filename):
 
 @app.get("/health")
 def health():
-    return jsonify(ok=True)
+    return jsonify(ok=True, api_calls=API_CALLS["n"])
 
 
 def parse(body):
