@@ -4,7 +4,7 @@
 
 *Étude et simulation du couplage électromagnétique entre guides d'ondes de sections différentes : influence de la fréquence et de la géométrie.*
 
-> Équipe : *(noms des membres du groupe)* · Encadrant : *(nom de l'enseignant)*
+> Équipe : *ADAM ELBADRI & ABIR ELHAJI* · Encadrant : *ANAS ELMAMOUNI*
 
 ---
 
