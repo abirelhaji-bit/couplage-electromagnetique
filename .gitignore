@@ -15,3 +15,13 @@ Thumbs.db
 
 # Fichiers d'environnement
 .env
+
+# Construction de l'executable (PyInstaller)
+build/
+dist/
+build-folder/
+_work/
+*.spec
+
+# Journaux
+*.log
