@@ -1,9 +1,10 @@
 @echo off
 REM ============================================================
 REM  WaveCouple - lancement en un double-clic (Windows)
-REM  1) cree l'environnement virtuel .venv (premiere fois)
-REM  2) installe les bibliotheques de requirements.txt
-REM  3) ouvre l'application dans une fenetre native (desktop.py)
+REM  A) Si WaveCouple.exe est present (a cote de ce fichier ou dans dist) :
+REM     il est lance directement, SANS Python.
+REM  B) Sinon, avec Python 3.11+ : cree l'environnement virtuel .venv (1re fois),
+REM     installe requirements.txt, puis ouvre l'application (desktop.py).
 REM     Mode navigateur :  run.cmd --browser
 REM ============================================================
 setlocal
@@ -11,7 +12,21 @@ cd /d "%~dp0"
 title WaveCouple
 chcp 65001 >nul
 
-REM --- 1. trouver Python -------------------------------------
+REM --- A. executable deja construit : aucun Python necessaire --
+if exist "WaveCouple.exe" (
+  start "" "WaveCouple.exe" %*
+  exit /b 0
+)
+if exist "dist\WaveCouple.exe" (
+  start "" "dist\WaveCouple.exe" %*
+  exit /b 0
+)
+if exist "dist\WaveCouple\WaveCouple.exe" (
+  start "" "dist\WaveCouple\WaveCouple.exe" %*
+  exit /b 0
+)
+
+REM --- B. version Python : trouver Python ----------------------
 set "PY="
 where py >nul 2>nul && set "PY=py -3"
 if not defined PY (
@@ -19,15 +34,18 @@ if not defined PY (
 )
 if not defined PY (
   echo.
-  echo [ERREUR] Python est introuvable.
-  echo Installez Python 3.11 ou plus recent depuis https://www.python.org/downloads/
-  echo et cochez "Add python.exe to PATH" pendant l'installation.
+  echo  Python n'est pas installe sur cet ordinateur - ce n'est pas grave.
+  echo.
+  echo  Telechargez simplement WaveCouple.exe : il n'a besoin d'aucun Python.
+  echo    - sur GitHub : onglet "Releases"  ^(ou Actions, puis Artifacts, puis WaveCouple-exe^)
+  echo  Placez WaveCouple.exe a cote de ce fichier, puis relancez run.cmd
+  echo  ^(ou double-cliquez directement sur WaveCouple.exe^).
   echo.
   pause
   exit /b 1
 )
 
-REM --- 2. environnement virtuel ------------------------------
+REM --- environnement virtuel ------------------------------------
 if not exist ".venv\Scripts\python.exe" (
   echo Creation de l'environnement virtuel .venv ...
   %PY% -m venv .venv
@@ -38,7 +56,7 @@ if not exist ".venv\Scripts\python.exe" (
   )
 )
 
-REM --- 3. dependances ----------------------------------------
+REM --- dependances ----------------------------------------------
 echo Verification des bibliotheques ...
 ".venv\Scripts\python.exe" -m pip install --disable-pip-version-check -q -r requirements.txt
 if errorlevel 1 (
@@ -47,7 +65,7 @@ if errorlevel 1 (
   exit /b 1
 )
 
-REM --- 4. lancer l'application (fenetre native) --------------
+REM --- lancer l'application (fenetre native) --------------------
 echo.
 echo  WaveCouple demarre dans sa propre fenetre ...
 echo  (fermez la fenetre de l'application pour tout arreter)
