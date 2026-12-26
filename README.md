@@ -4,7 +4,7 @@
 
 *Étude et simulation du couplage électromagnétique entre guides d'ondes de sections différentes : influence de la fréquence et de la géométrie.*
 
-> Équipe : *(noms des membres du groupe)* · Encadrant : *(nom de l'enseignant)*
+> Équipe : *ADAM ELBADRI & ABIR ELHAJI* · Encadrant : *ANAS ELMAMOUNI*
 
 ---
 
@@ -34,7 +34,7 @@ Principaux résultats (détails en partie IV) :
 | **L1** | Étude théorique et recherche bibliographique | [Partie I](#partie-i--étude-théorique-l1) et [Bibliographie](#bibliographie) |
 | **L2** | Application interactive sous Python | `app.py`, `index.html`, `desktop.py` — [Partie III](#partie-iii--lapplication-l2--l3) et [Annexe A](#annexe-a--installer-et-lancer-lapplication) |
 | **L3** | Code source commenté et exécutable | `app.py` (moteur), `desktop.py`, `verification_fd.py`, `ci_smoke_test.py` — [Partie II](#partie-ii--méthode-numérique) |
-| **L4** | Cartes des champs, animations, courbes caractéristiques | [Partie IV](#partie-iv--résultats-et-interprétation-l4--l5) et dossier [`docs/figures/`](docs/figures) (15 figures + animation) |
+| **L4** | Cartes des champs, animations, courbes caractéristiques | [Partie IV](#partie-iv--résultats-et-interprétation-l4--l5) et fichiers `fig01-…png` à `fig15-…png` + `anim-champ-E-GOR.gif` (à la racine du dépôt, 15 figures + animation) |
 | **L5** | Rapport scientifique avec interprétation | Ce fichier, parties I à VII |
 | **L6** | Présentation orale et démonstration | [Scénario de démonstration](#annexe-c--scénario-de-démonstration-5-minutes) ; l'application se lance sans installation (voir Annexe A) |
 
@@ -235,7 +235,7 @@ Les champs sont obtenus par sommation modale tronquée, qui présente le phénom
 
 L'application est composée d'un **moteur Python** (`app.py`, serveur Flask local sur `127.0.0.1`) et d'une **interface HTML / JavaScript** (`index.html`, Plotly) qui lui envoie les paramètres et trace les résultats. `desktop.py` ouvre l'ensemble dans une fenêtre native (pywebview). Plotly, KaTeX et les polices sont embarqués (`vendor/`) : **aucune connexion Internet n'est nécessaire**.
 
-![Figure 1 — Onglet Synthèse](docs/figures/fig01-interface-synthese-GOR.png)
+![Figure 1 — Onglet Synthèse](fig01-interface-synthese-GOR.png)
 
 *Figure 1 – Onglet « Synthèse » : cas de référence GOR (f = 10 GHz, 22,86 × 10,16 mm → 18 × 8 mm, niveau 3). À gauche, les commandes (type de guide, fréquence, dimensions, rapport des sections, précision, seuils des voyants) ; au centre et à droite, les voyants, les grandeurs principales, le tableau par guide, le bilan de puissance, les coefficients « modèle complet » et « fondamental seul » et les premières fréquences de coupure.*
 
@@ -307,15 +307,15 @@ $(Z_2 - Z_1)/(Z_2 + Z_1) = 0{,}154$, **surestime d'un facteur 3** la réflexion 
 
 ## IV.2 Distribution du champ au voisinage de la jonction
 
-![Figure 2 — Ey dans le plan H](docs/figures/fig02-champ-Ey-plan-H-GOR.png)
+![Figure 2 — Ey dans le plan H](fig02-champ-Ey-plan-H-GOR.png)
 
 *Figure 2 – Composante $E_y$ dans le plan H ($y=0$) à un instant donné ; cas de référence GOR.*
 
-![Figure 3 — module de E dans le plan H](docs/figures/fig03-champ-E-module-plan-H-GOR.png)
+![Figure 3 — module de E dans le plan H](fig03-champ-E-module-plan-H-GOR.png)
 
 *Figure 3 – Module $\lvert E\rvert/E_0$ dans le plan H : ondes stationnaires dans le guide 1, onde progressive dans le guide 2. Mêmes paramètres.*
 
-![Figure 4 — E dans le plan E](docs/figures/fig04-champ-E-plan-E-GOR.png)
+![Figure 4 — E dans le plan E](fig04-champ-E-plan-E-GOR.png)
 
 *Figure 4 – Composantes $E_y$ et $E_z$ dans le plan E ($x=0$) ; la marche de hauteur 10,16 → 8 mm est visible en $z = 0$. Mêmes paramètres.*
 
@@ -325,22 +325,22 @@ Observations :
 - **Guide 2 : onde progressive.** Le module est uniforme selon $z$ (pas d'onde réfléchie, charge adaptée), avec une longueur d'onde guidée plus grande (54,15 mm contre 39,71 mm) : on le voit aux lobes plus longs de la figure 2.
 - **Champ plus intense dans le guide 2.** À puissance égale, la section étant plus petite, le maximum de $\lvert E\rvert$ est plus grand : par conservation de la puissance, $\sqrt{T\,S_1 Y^{(1)}/(S_2 Y^{(2)})} = 1{,}48$ fois celui de l'onde incidente, ce qu'on lit sur l'échelle de la figure 3 (≈ 1,5).
 
-![Figure 5 — sections transversales à la jonction](docs/figures/fig05-champs-transversaux-jonction-GOR.png)
+![Figure 5 — sections transversales à la jonction](fig05-champs-transversaux-jonction-GOR.png)
 
 *Figure 5 – Sections transversales juste avant ($z = 0^-$, guide 1) et juste après ($z = 0^+$, guide 2) la jonction : $E$ en haut, $H$ en bas. Pointillés : contour de l'ouverture. Mêmes paramètres.*
 
 - **Condition aux limites sur la bride.** En $z = 0^-$, $E$ est concentré dans l'ouverture (rectangle en pointillés) et **tend vers zéro sur la bride métallique** qui l'entoure : c'est la condition (1) de I.5, obtenue ici par le calcul et non imposée à la main. Le champ de la face $z = 0^+$ du guide 2 raccorde celui de l'ouverture (condition 2).
 - **Concentration aux arêtes.** À $z = 0^+$, $E$ (normal aux parois horizontales) est renforcé près des parois $y = \pm 4$ mm, au droit de l'arête de la bride : jusqu'à ≈ 1,7 – 1,8 $E_0$ sur la carte (champ lissé, II.5 ; la série non lissée dépasse 1,9), contre ≈ 1,24 $E_0$ au centre de la face et 1,48 $E_0$ en régime établi. À $z = 0^-$, $H$ présente un liseré intense le long des bords de l'ouverture. Ce comportement est celui attendu à une arête vive métallique (champ singulier en $r^{-1/3}$, condition d'arête, voir [2]) ; le développement modal tronqué n'en donne qu'une approximation, d'où la convergence lente évoquée en V.3.
 
-![Figure 6 — sections à 20 mm](docs/figures/fig06-champs-transversaux-z20mm-GOR.png)
+![Figure 6 — sections à 20 mm](fig06-champs-transversaux-z20mm-GOR.png)
 
 *Figure 6 – Sections transversales à 20 mm de la jonction (guide 1 : $z = -20$ mm ; guide 2 : $z = +20$ mm). Mêmes paramètres.*
 
 - **Retour au mode fondamental.** À 20 mm de la jonction (soit environ la moitié d'une longueur d'onde guidée), les cartes reprennent la forme sinusoïdale de TE₁₀ (maximum au centre, nul sur les parois verticales) : les modes évanescents créés par la discontinuité sont **déjà éteints**. Le premier d'entre eux (TE₃₀) décroît en $e^{-\alpha\lvert z\rvert}$ avec $1/\alpha = 2{,}8$ mm dans le guide 1 et 2,1 mm dans le guide 2 : son amplitude est multipliée par $8\times 10^{-4}$ (guide 1) et $7\times 10^{-5}$ (guide 2) sur 20 mm. L'influence de la discontinuité est donc limitée à quelques millimètres.
 
-**Animation.** Le fichier [`docs/figures/anim-champ-E-GOR.gif`](docs/figures/anim-champ-E-GOR.gif) montre la propagation de $E_y$ de part et d'autre de la jonction (la propagation vers la droite et le changement de longueur d'onde en $z=0$ y sont visibles) ; dans l'application, le bouton **Animer** de l'onglet *Champs & animation* fait de même en temps réel.
+**Animation.** Le fichier [`anim-champ-E-GOR.gif`](anim-champ-E-GOR.gif) montre la propagation de $E_y$ de part et d'autre de la jonction (la propagation vers la droite et le changement de longueur d'onde en $z=0$ y sont visibles) ; dans l'application, le bouton **Animer** de l'onglet *Champs & animation* fait de même en temps réel.
 
-![Animation du champ E](docs/figures/anim-champ-E-GOR.gif)
+![Animation du champ E](anim-champ-E-GOR.gif)
 
 ## IV.3 Influence de la fréquence (GOR)
 
@@ -358,7 +358,7 @@ Mêmes dimensions que IV.1, $f$ variable. Résultats du moteur :
 | 13 | monomode | 0,0816 | 1,178 | 99,33 |
 | 13,5 | multimode (TE₂₀ propagatif, non excité) | 0,0874 | 1,192 | 99,24 |
 
-![Figure 7 — courbes GOR](docs/figures/fig07-courbes-GOR.png)
+![Figure 7 — courbes GOR](fig07-courbes-GOR.png)
 
 *Figure 7 – Onglet « Courbes », GOR : $\lvert\Gamma\rvert$, $\lvert S_{21}\rvert$, puissances et ROS en fonction de $f$ (colonne de gauche) et de $\rho$ (colonne de droite). Teintes : gris = guide 1 coupé, rouge = fondamental coupé dans le guide 2, violet = multimode. Pointillés magenta : modèle du fondamental seul. Trait jaune : point de fonctionnement. Mêmes paramètres que IV.1.*
 
@@ -405,11 +405,11 @@ Pour isoler l'effet de la section, le guide 2 **conserve son facteur de forme** 
 
 ## IV.5 Carte 2D de la puissance transmise et voyants de couplage
 
-![Figure 8 — carte 2D de T(f,ρ)](docs/figures/fig08-carte2D-puissance-GOR.png)
+![Figure 8 — carte 2D de T(f,ρ)](fig08-carte2D-puissance-GOR.png)
 
 *Figure 8 – Puissance transmise $T$ (%) en fonction de $f$ (5,25 – 16,39 GHz) et de $\rho$ (0,2 – 2,5), grille 50 × 60, GOR, guide 1 = WR-90. Pointillés blancs : limites des régimes. Traits pleins : seuils des voyants traduits en $T$. Étoile : point de fonctionnement.*
 
-![Figure 9 — zones de couplage](docs/figures/fig09-carte2D-zones-GOR.png)
+![Figure 9 — zones de couplage](fig09-carte2D-zones-GOR.png)
 
 *Figure 9 – Mêmes données, classées en zones : vert = bon, orange = moyen, rouge = mauvais. Mêmes paramètres.*
 
@@ -455,19 +455,19 @@ Cas de référence : $R_1 = 13$ mm, $R_2 = 11{,}5$ mm, $f = 8$ GHz, $\rho = (R_2
 | RL / IL | 12,50 dB / 0,251 dB |
 | fondamental seul | $\lvert\Gamma\rvert = 0{,}2304$ (ROS 1,599) |
 
-![Figure 10 — champ E plan H GOC](docs/figures/fig10-champ-E-plan-H-GOC.png)
+![Figure 10 — champ E plan H GOC](fig10-champ-E-plan-H-GOC.png)
 
 *Figure 10 – GOC, champ $E$ dans le plan contenant l'axe, à un instant donné ($R_1=13$ mm, $R_2=11{,}5$ mm, 8 GHz).*
 
-![Figure 11 — sections GOC](docs/figures/fig11-champs-transversaux-jonction-GOC.png)
+![Figure 11 — sections GOC](fig11-champs-transversaux-jonction-GOC.png)
 
 *Figure 11 – GOC, sections transversales de part et d'autre de la jonction (mêmes paramètres).*
 
-![Figure 12 — courbes GOC](docs/figures/fig12-courbes-GOC.png)
+![Figure 12 — courbes GOC](fig12-courbes-GOC.png)
 
 *Figure 12 – GOC, coefficients, puissances et ROS en fonction de $f$ et de $\rho$ (mêmes paramètres).*
 
-![Figure 13 — carte 2D GOC](docs/figures/fig13-carte2D-puissance-GOC.png)
+![Figure 13 — carte 2D GOC](fig13-carte2D-puissance-GOC.png)
 
 *Figure 13 – GOC, carte $T(f,\rho)$ (mêmes paramètres).*
 
@@ -506,7 +506,7 @@ Comparaison à **même fréquence de coupure du guide 1** ($f_{c1} = 6{,}557$ GH
 | Bande monomode (entre $f_{c1}$ et $2f_{c1}$) | 4,77 GHz | 0,24 GHz |
 | Bande de bon couplage (ROS ≤ 1,5) | 4,20 GHz | 0,00 GHz |
 
-![Figure 14 — comparaison GOR/GOC](docs/figures/fig14-comparaison-GOR-GOC.png)
+![Figure 14 — comparaison GOR/GOC](fig14-comparaison-GOR-GOC.png)
 
 *Figure 14 – Onglet « GOR vs GOC » : tableau comparatif et courbes à même $f_{c1}$ et même $\rho$ (guides de référence ci-dessus).*
 
@@ -568,7 +568,7 @@ Un second contrôle, à la main : la formule fermée du modèle du fondamental s
 
 ## V.3 Convergence en fonction du nombre de modes
 
-![Figure 15 — convergence modale](docs/figures/fig15-convergence-modale-GOR.png)
+![Figure 15 — convergence modale](fig15-convergence-modale-GOR.png)
 
 *Figure 15 – Onglet « Modèle & validation » : convergence de $\lvert\Gamma\rvert$ avec le niveau de précision (cas de référence GOR).*
 
@@ -699,7 +699,7 @@ Inutile si l'on utilise le workflow GitHub.
 | Fichier | Rôle |
 |---|---|
 | `README.md` | ce rapport |
-| `docs/figures/` | figures et animation du rapport (captures de l'application) |
+| `fig01-….png` à `fig15-….png`, `anim-champ-E-GOR.gif` | figures et animation du rapport (captures de l'application) |
 | `index.html` | interface : commandes, voyants, cartes de champs, courbes, thème bleu nuit |
 | `app.py` | moteur physique (raccordement modal avec modes évanescents) + serveur Flask |
 | `desktop.py` | lanceur : fenêtre native (pywebview), avec écran d'attente |
