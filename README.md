@@ -736,16 +736,3 @@ python verification_fd.py     # comparaison avec une résolution indépendante p
 **« La page est vide » / « Réponse invalide du serveur »** (uniquement si la page est ouverte hors de l'application) : tous les calculs sont faits par `app.py`. Démarrer `run.cmd` (ou `python app.py`) puis ouvrir <http://127.0.0.1:5000>. Ne fonctionnent **pas** seuls : double-clic sur `index.html`, GitHub Pages. L'extension *Live Server* de VS Code fonctionne seulement si `app.py` tourne en même temps ; la page affiche alors un message explicatif et se remplit toute seule dès que le serveur répond.
 
 **La fenêtre ne s'ouvre pas, l'application s'ouvre dans le navigateur** : WebView2 est absent ou bloqué. Le détail est dans le journal (`wavecouple.log`) pour le `.exe`, ou dans le terminal avec `python desktop.py`.
-
-## Annexe E – Mettre le projet sur GitHub
-
-```bash
-git init
-git add .
-git commit -m "WaveCouple : couplage entre guides d'ondes"
-git branch -M main
-git remote add origin https://github.com/VOTRE-COMPTE/VOTRE-DEPOT.git
-git push -u origin main
-```
-
-*(Remplacer `VOTRE-COMPTE` et `VOTRE-DEPOT` ; ne pas taper de chevrons `<` `>` dans l'invite de commandes Windows.)*
